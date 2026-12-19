@@ -64,7 +64,6 @@ h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:8px 0 6px;font-weight:
 @keyframes sheen{from{background-position:150% 0}to{background-position:-100% 0}}
 @keyframes float{50%{transform:translateY(-8px) rotate(.8deg)}}
 /* bustina realistica: estremità saldate seghettate, rigonfiamento dove ci sono le carte, leggera oscillazione */
-.pack{transform-style:preserve-3d}
 .ptop{-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) top/2cqw 1.4cqw repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 1.3cqw) no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) top/2cqw 1.4cqw repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 1.3cqw) no-repeat;border-radius:0}
 .pbody{clip-path:polygon(0 0,100% 0,100% 2%,99% 18%,98.6% 50%,99% 82%,100% 95%,100% 100%,0 100%,0 95%,1% 82%,1.4% 50%,1% 18%,0 2%);-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) bottom/2cqw 1.4cqw repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.3cqw) no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) bottom/2cqw 1.4cqw repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 1.3cqw) no-repeat;border-radius:0}
 .crimp{height:7.5cqw;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 45%,rgba(0,0,0,.12)),repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 .45cqw,rgba(255,255,255,.12) .45cqw .9cqw,rgba(0,0,0,.22) .9cqw 1.35cqw),var(--c2)}
@@ -253,32 +252,25 @@ const DITTO={
  24:d=>`<path d="M74 64Q92 58 90 80Q88 94 72 92Z" fill="${P(d,"wht")}"/><path d="M76 67Q84 70 89 68" stroke="#e0403a" stroke-width="2.2" fill="none"/>${body(d,"red")}<path d="M34 80Q50 74 66 80Q68 94 50 96Q32 94 34 80Z" fill="${P(d,"wht")}"/>${face(64)}<path d="M47 58L52 58L49.5 61.5Z" fill="#ffc23a"/>${hat(d,44,48,-14)}`
 };
 /* Poké Ball lucida dietro al Pokémon */
-const ball=d=>`<g transform="rotate(-22 60 50)"><circle cx="60" cy="50" r="30" fill="url(#bw${d})"/><path d="M30 50A30 30 0 0 1 90 50Z" fill="url(#br${d})"/><rect x="30" y="47.6" width="60" height="4.8" fill="#26262e"/><circle cx="60" cy="50" r="8.6" fill="#26262e"/><circle cx="60" cy="50" r="6" fill="url(#bw${d})"/><circle cx="60" cy="50" r="3.4" fill="#fff" stroke="#c9c9d1" stroke-width=".6"/><ellipse cx="49" cy="31" rx="9" ry="4.5" transform="rotate(-30 49 31)" fill="#fff" opacity=".5" filter="url(#bl${d})"/></g>`;
+const ball=d=>`<g transform="rotate(-22 60 50)"><circle cx="60" cy="50" r="30" fill="url(#bw${d})"/><path d="M30 50A30 30 0 0 1 90 50Z" fill="url(#br${d})"/><rect x="30" y="47.6" width="60" height="4.8" fill="#26262e"/><circle cx="60" cy="50" r="8.6" fill="#26262e"/><circle cx="60" cy="50" r="6" fill="url(#bw${d})"/><circle cx="60" cy="50" r="3.4" fill="#fff" stroke="#c9c9d1" stroke-width=".6"/><ellipse cx="49" cy="31" rx="9" ry="4.5" transform="rotate(-30 49 31)" fill="url(#hl${d})"/></g>`;
 const num=d=>{const t=`x="50" y="121" text-anchor="middle" font-size="52" font-weight="800" letter-spacing="-1.5"`;return `<text ${t} fill="#2a0a10" stroke="#2a0a10" stroke-width="6" stroke-linejoin="round" transform="translate(0 1.6)">${d}</text><text ${t} fill="#2a0a10" stroke="#2a0a10" stroke-width="5" stroke-linejoin="round">${d}</text><text ${t} fill="none" stroke="#d1253c" stroke-width="2.6" stroke-linejoin="round">${d}</text><text ${t} fill="url(#ch${d})">${d}</text>`};
 function artSVG(d){
   const h="hal"+d;
   return `<svg viewBox="0 -12 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs(d)}<linearGradient id="iri${d}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ad5"/><stop offset=".25" stop-color="#ffe98a"/><stop offset=".5" stop-color="#8fffc8"/><stop offset=".75" stop-color="#8fd8ff"/><stop offset="1" stop-color="#d2a6ff"/></linearGradient><linearGradient id="pearl${d}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient><filter id="lg${d}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity=".3"/></filter><filter id="bl${d}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter><filter id="sd${d}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>`+
   `<radialGradient id="${h}"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`+
   `<radialGradient id="br${d}" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#ff8a80"/><stop offset=".5" stop-color="#e3262f"/><stop offset="1" stop-color="#7d0a12"/></radialGradient><radialGradient id="bw${d}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#ecebf0"/><stop offset="1" stop-color="#9c9aa8"/></radialGradient>`+
-  `<linearGradient id="ch${d}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#e3e7ee"/><stop offset=".5" stop-color="#8d95a6"/><stop offset=".58" stop-color="#cfd5df"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>`+
+  `<radialGradient id="sh${d}"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="hl${d}"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="ch${d}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#e3e7ee"/><stop offset=".5" stop-color="#8d95a6"/><stop offset=".58" stop-color="#cfd5df"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>`+
   `<rect y="-12" width="100" height="150" fill="url(#iri${d})" opacity=".45"/><rect y="-12" width="100" height="150" fill="url(#pearl${d})"/><path d="${RAYS}" fill="#fff" opacity=".35"/><circle cx="50" cy="58" r="46" fill="url(#${h})" opacity=".6"/><circle cx="50" cy="56" r="40" fill="none" stroke="url(#iri${d})" stroke-width="1.4" opacity=".9"/><circle cx="50" cy="56" r="45" fill="none" stroke="url(#iri${d})" stroke-width=".7" stroke-dasharray="2 3" opacity=".8"/>${GLIT.map(([x,y,r])=>star(x,y,r)).join("")}`+
   `<g transform="translate(4 14) scale(.95)">${ball(d)}</g>`+
   (FOTO[d]?photo(d):`<g transform="translate(46 56) scale(1.05) translate(-50 -70)"><ellipse cx="50" cy="97" rx="30" ry="4" fill="#000" opacity=".35" filter="url(#sd${d})"/>${DITTO[d](d)}</g>`)+
-  `<image href="foto/logo.png" x="19" y="-8" width="62" height="32" preserveAspectRatio="xMidYMid meet" filter="url(#lg${d})"/>${num(d)}${star(84,100,4)}${star(16,104,3)}</svg>`;
+  `<image href="foto/logo-ombra.png" x="16.1" y="-10.9" width="67.8" height="37.6" preserveAspectRatio="xMidYMid meet"/>${num(d)}${star(84,100,4)}${star(16,104,3)}</svg>`;
 }
 
 /* foto dei Pokémon (fornite da Carlo): file in foto/, scontornati in PNG */
 const FOTO={19:"foto/p19.png",20:"foto/p20.png",21:"foto/p21.png",22:"foto/p22.png",23:"foto/p23.png",24:"foto/p24.png"};
-/* color correction: toni uniformati, leggera dominante del colore della bustina, luce di contorno bianca e ombra a terra */
+/* foto con color correction già applicata (toni più scuri, dominante della bustina, alone bianco): niente filtri SVG, più leggero su iPhone */
 function photo(d){
-  const p=PACK[d];
-  return `<defs><filter id="cc${d}" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">`+
-  `<feColorMatrix in="SourceGraphic" type="saturate" values="1.08" result="s"/>`+
-  `<feComponentTransfer in="s" result="c"><feFuncR type="gamma" amplitude="1" exponent="1.35" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="1.35" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="1.35" offset="0"/></feComponentTransfer>`+
-  `<feFlood flood-color="${p.c3}" flood-opacity=".3"/><feComposite in2="SourceAlpha" operator="in" result="t"/><feBlend in="t" in2="c" mode="soft-light" result="tc"/>`+
-  `<feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="dl"/><feGaussianBlur in="dl" stdDeviation="2.2" result="gl"/><feFlood flood-color="#fff" flood-opacity=".35"/><feComposite in2="gl" operator="in" result="glow"/>`+
-  `<feMerge><feMergeNode in="glow"/><feMergeNode in="tc"/></feMerge></filter></defs>`+
-  `<ellipse cx="50" cy="97" rx="28" ry="4" fill="#000" opacity=".3" filter="url(#sd${d})"/><image href="${FOTO[d]}" x="10" y="25" width="80" height="73" preserveAspectRatio="xMidYMax meet" filter="url(#cc${d})"/>`;
+  return `<ellipse cx="50" cy="97" rx="30" ry="5" fill="url(#sh${d})"/><image href="foto/c${d}.png" x="1" y="16" width="98" height="91" preserveAspectRatio="xMidYMax meet"/>`;
 }
 
 function render(){
