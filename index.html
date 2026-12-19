@@ -175,6 +175,10 @@ h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:8px 0 6px;font-weight:
 <div id="zoom" aria-modal="true" role="dialog" aria-label="Carta ingrandita"></div>
 
 <script>
+/* diagnosi: se qualcosa va storto, mostra l'errore in fondo alla pagina */
+window.addEventListener("error",function(e){var d=document.getElementById("err")||document.body.appendChild(Object.assign(document.createElement("p"),{id:"err"}));d.style.cssText="position:relative;z-index:30;margin:16px;padding:10px;border-radius:10px;background:#fff;color:#c8102e;font:13px/1.4 system-ui;word-break:break-word";d.textContent+="Errore: "+(e.message||"risorsa non caricata")+" ("+(e.filename||"").split("/").pop()+":"+(e.lineno||"")+") "+navigator.userAgent+"\n"});
+</script>
+<script>
 {
 const CARDS=[
  {n:"Mew",i:"Timbro Mewtwo · Battle Academy 2020 · 032/068",r:"F"},
